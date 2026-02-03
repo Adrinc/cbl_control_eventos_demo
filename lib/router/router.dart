@@ -13,7 +13,8 @@ import 'package:control_eventos_demo/pages/dashboard/dashboard_page.dart';
 import 'package:control_eventos_demo/pages/tickets/tickets_page.dart';
 import 'package:control_eventos_demo/pages/attendees/attendees_page.dart';
 import 'package:control_eventos_demo/pages/agenda/agenda_page.dart';
-// Reports, Settings (will be created in next phases)
+import 'package:control_eventos_demo/pages/reports/reports_page.dart';
+// Settings (will be created in next phase)
 // import 'package:control_eventos_demo/pages/reports/reports_page.dart';
 // import 'package:control_eventos_demo/pages/settings/settings_page.dart';
 
