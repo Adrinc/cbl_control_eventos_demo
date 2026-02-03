@@ -11,9 +11,9 @@ import 'package:control_eventos_demo/pages/page_not_found.dart';
 import 'package:control_eventos_demo/pages/main_container/main_container_page.dart';
 import 'package:control_eventos_demo/pages/dashboard/dashboard_page.dart';
 import 'package:control_eventos_demo/pages/tickets/tickets_page.dart';
-// Attendees, Agenda, Reports, Settings (will be created in next phases)
-// import 'package:control_eventos_demo/pages/attendees/attendees_page.dart';
-// import 'package:control_eventos_demo/pages/agenda/agenda_page.dart';
+import 'package:control_eventos_demo/pages/attendees/attendees_page.dart';
+import 'package:control_eventos_demo/pages/agenda/agenda_page.dart';
+// Reports, Settings (will be created in next phases)
 // import 'package:control_eventos_demo/pages/reports/reports_page.dart';
 // import 'package:control_eventos_demo/pages/settings/settings_page.dart';
 
@@ -53,11 +53,8 @@ final GoRouter router = GoRouter(
       name: 'attendees',
       pageBuilder: (context, state) => NoTransitionPage(
         key: state.pageKey,
-        child: MainContainerPage(
-          child: _buildTemporaryPage(
-            'Registro de Asistentes',
-            'PlutoGrid con asistentes, check-in toggle y búsqueda',
-          ),
+        child: const MainContainerPage(
+          child: AttendeesPage(),
         ),
       ),
     ),
@@ -68,11 +65,8 @@ final GoRouter router = GoRouter(
       name: 'agenda',
       pageBuilder: (context, state) => NoTransitionPage(
         key: state.pageKey,
-        child: MainContainerPage(
-          child: _buildTemporaryPage(
-            'Agenda del Evento',
-            'PlutoGrid con sesiones (Keynotes, Workshops, Panels) y horarios',
-          ),
+        child: const MainContainerPage(
+          child: AgendaPage(),
         ),
       ),
     ),
