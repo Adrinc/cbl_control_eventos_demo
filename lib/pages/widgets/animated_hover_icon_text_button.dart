@@ -1,4 +1,4 @@
-import 'package:nethive_neo/theme/theme.dart';
+import 'package:control_eventos_demo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
 class AnimatedHoverIconTextButton extends StatefulWidget {

@@ -1,4 +1,8 @@
-// Providers for DemoCorp CRM Demo
-// Only UI state providers - no backend connection providers
+// TechSummit 2026 - Providers Barrel File
+// All providers for event management demo
 
-export 'package:nethive_neo/providers/visual_state_provider.dart';
+export 'navigation_provider.dart';
+export 'theme_provider.dart';
+export 'ticket_provider.dart';
+export 'attendee_provider.dart';
+export 'session_provider.dart';

@@ -1,670 +1,505 @@
-/// Mock data for CBLuna Dashboard Demos
+/// TechSummit 2026 - Event Management Demo Mock Data
 /// All data is hardcoded and lives only in memory during the session
 /// NO backend connections, NO authentication, NO persistence
 library;
 
+import 'package:control_eventos_demo/models/models.dart';
+
 /// ============================================================================
-/// SALES DASHBOARD DATA
+/// TICKETS DATA
 /// ============================================================================
 
-class SalesSummary {
-  final double totalRevenue;
-  final int totalClients;
-  final int totalSales;
-  final double averageTicket;
-  final double monthlyGrowth;
-
-  SalesSummary({
-    required this.totalRevenue,
-    required this.totalClients,
-    required this.totalSales,
-    required this.averageTicket,
-    required this.monthlyGrowth,
-  });
-}
-
-final mockSalesSummary = SalesSummary(
-  totalRevenue: 1250000.00,
-  totalClients: 342,
-  totalSales: 1850,
-  averageTicket: 675.68,
-  monthlyGrowth: 12.5,
-);
-
-class SalesDataPoint {
-  final String month;
-  final double value;
-
-  SalesDataPoint(this.month, this.value);
-}
-
-final List<SalesDataPoint> mockMonthlySales = [
-  SalesDataPoint('Ene', 95000),
-  SalesDataPoint('Feb', 105000),
-  SalesDataPoint('Mar', 98000),
-  SalesDataPoint('Abr', 120000),
-  SalesDataPoint('May', 135000),
-  SalesDataPoint('Jun', 125000),
+final List<Ticket> mockTickets = [
+  // VIP Tickets (20)
+  Ticket(
+    id: 'TKT-VIP-001',
+    attendeeName: 'Carlos Méndez Rivera',
+    attendeeEmail: 'carlos.mendez@techcorp.mx',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 1, 10, 30),
+    company: 'TechCorp México',
+  ),
+  Ticket(
+    id: 'TKT-VIP-002',
+    attendeeName: 'María Fernanda López',
+    attendeeEmail: 'mf.lopez@innovatech.com',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 2, 14, 15),
+    company: 'InnovaTech Solutions',
+  ),
+  Ticket(
+    id: 'TKT-VIP-003',
+    attendeeName: 'Roberto Sánchez Vargas',
+    attendeeEmail: 'r.sanchez@digitalwave.io',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 3, 9, 45),
+    company: 'Digital Wave',
+  ),
+  Ticket(
+    id: 'TKT-VIP-004',
+    attendeeName: 'Ana Gabriela Torres',
+    attendeeEmail: 'ana.torres@cloudmx.com',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 3, 16, 20),
+    company: 'CloudMX',
+  ),
+  Ticket(
+    id: 'TKT-VIP-005',
+    attendeeName: 'Luis Alberto Ramírez',
+    attendeeEmail: 'l.ramirez@softwaredev.mx',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 4, 11, 0),
+    company: 'Software Dev MX',
+  ),
+  Ticket(
+    id: 'TKT-VIP-006',
+    attendeeName: 'Patricia Herrera González',
+    attendeeEmail: 'patricia.herrera@datatech.com',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.pending,
+    purchaseDate: DateTime(2026, 2, 5, 13, 30),
+    company: 'DataTech Consulting',
+  ),
+  Ticket(
+    id: 'TKT-VIP-007',
+    attendeeName: 'Jorge Alberto Domínguez',
+    attendeeEmail: 'jorge.dominguez@ailab.mx',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 6, 10, 15),
+    company: 'AI Lab México',
+  ),
+  Ticket(
+    id: 'TKT-VIP-008',
+    attendeeName: 'Gabriela Morales Cruz',
+    attendeeEmail: 'gaby.morales@cyberprotect.com',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 6, 15, 45),
+    company: 'Cyber Protect',
+  ),
+  Ticket(
+    id: 'TKT-VIP-009',
+    attendeeName: 'Fernando Castillo Ruiz',
+    attendeeEmail: 'f.castillo@blockchain.mx',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 7, 12, 0),
+    company: 'Blockchain México',
+  ),
+  Ticket(
+    id: 'TKT-VIP-010',
+    attendeeName: 'Daniela Rojas Martínez',
+    attendeeEmail: 'daniela.rojas@iotworld.com',
+    type: TicketType.vip,
+    price: TicketType.vip.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 8, 9, 30),
+    company: 'IoT World',
+  ),
+  // General Tickets (50)
+  Ticket(
+    id: 'TKT-GEN-001',
+    attendeeName: 'Miguel Ángel Reyes',
+    attendeeEmail: 'miguel.reyes@gmail.com',
+    type: TicketType.general,
+    price: TicketType.general.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 1, 28, 14, 20),
+  ),
+  Ticket(
+    id: 'TKT-GEN-002',
+    attendeeName: 'Laura Patricia Soto',
+    attendeeEmail: 'laura.soto@outlook.com',
+    type: TicketType.general,
+    price: TicketType.general.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 1, 29, 10, 45),
+  ),
+  Ticket(
+    id: 'TKT-GEN-003',
+    attendeeName: 'Andrés Felipe Núñez',
+    attendeeEmail: 'andres.nunez@yahoo.com',
+    type: TicketType.general,
+    price: TicketType.general.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 1, 30, 16, 15),
+  ),
+  Ticket(
+    id: 'TKT-GEN-004',
+    attendeeName: 'Sofía Alejandra Campos',
+    attendeeEmail: 'sofia.campos@hotmail.com',
+    type: TicketType.general,
+    price: TicketType.general.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 1, 31, 11, 30),
+    company: 'Freelance',
+  ),
+  Ticket(
+    id: 'TKT-GEN-005',
+    attendeeName: 'Ricardo Javier Mendoza',
+    attendeeEmail: 'ricardo.mendoza@protonmail.com',
+    type: TicketType.general,
+    price: TicketType.general.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 1, 13, 0),
+    company: 'StartUp Innovation',
+  ),
+  // Student Tickets (30)
+  Ticket(
+    id: 'TKT-STU-001',
+    attendeeName: 'Diego Martínez López',
+    attendeeEmail: 'diego.martinez@unam.mx',
+    type: TicketType.student,
+    price: TicketType.student.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 5, 9, 0),
+    company: 'UNAM',
+  ),
+  Ticket(
+    id: 'TKT-STU-002',
+    attendeeName: 'Valeria Gutiérrez Pérez',
+    attendeeEmail: 'valeria.gutierrez@itesm.mx',
+    type: TicketType.student,
+    price: TicketType.student.price,
+    status: TicketStatus.paid,
+    purchaseDate: DateTime(2026, 2, 5, 10, 30),
+    company: 'ITESM',
+  ),
+  Ticket(
+    id: 'TKT-STU-003',
+    attendeeName: 'Eduardo Hernández Silva',
+    attendeeEmail: 'eduardo.hernandez@ipn.mx',
+    type: TicketType.student,
+    price: TicketType.student.price,
+    status: TicketStatus.pending,
+    purchaseDate: DateTime(2026, 2, 6, 14, 45),
+    company: 'IPN',
+  ),
 ];
 
 /// ============================================================================
-/// VIDEO CONTENT DASHBOARD DATA
+/// ATTENDEES DATA
 /// ============================================================================
 
-class VideoStats {
-  final int totalViews;
-  final int subscribers;
-  final int totalVideos;
-  final double avgWatchTime;
-  final double engagement;
-
-  VideoStats({
-    required this.totalViews,
-    required this.subscribers,
-    required this.totalVideos,
-    required this.avgWatchTime,
-    required this.engagement,
-  });
-}
-
-final mockVideoStats = VideoStats(
-  totalViews: 2500000,
-  subscribers: 45000,
-  totalVideos: 156,
-  avgWatchTime: 8.5,
-  engagement: 6.2,
-);
-
-class TopVideo {
-  final String title;
-  final int views;
-  final String duration;
-
-  TopVideo(this.title, this.views, this.duration);
-}
-
-final List<TopVideo> mockTopVideos = [
-  TopVideo('Tutorial Flutter Avanzado', 125000, '15:30'),
-  TopVideo('Diseño UI/UX Moderno', 98000, '12:45'),
-  TopVideo('Dashboard con Flutter', 87000, '18:20'),
-  TopVideo('State Management Provider', 76000, '22:15'),
-  TopVideo('Responsive Design Tips', 65000, '10:30'),
-];
-
-class VideoCategory {
-  final String name;
-  final int videoCount;
-  final int views;
-
-  VideoCategory(this.name, this.videoCount, this.views);
-}
-
-final List<VideoCategory> mockVideoCategories = [
-  VideoCategory('Tutoriales', 45, 850000),
-  VideoCategory('Reviews', 32, 620000),
-  VideoCategory('Tips & Tricks', 28, 480000),
-];
-
-/// Client model
-class Client {
-  final String id;
-  final String name;
-  final String company;
-  final String email;
-  final String phone;
-  final String status; // 'Activo', 'Inactivo', 'Prospecto'
-  final String responsible;
-  final DateTime lastContact;
-  final String notes;
-
-  Client({
-    required this.id,
-    required this.name,
-    required this.company,
-    required this.email,
-    required this.phone,
-    required this.status,
-    required this.responsible,
-    required this.lastContact,
-    this.notes = '',
-  });
-
-  Client copyWith({
-    String? id,
-    String? name,
-    String? company,
-    String? email,
-    String? phone,
-    String? status,
-    String? responsible,
-    DateTime? lastContact,
-    String? notes,
-  }) {
-    return Client(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      company: company ?? this.company,
-      email: email ?? this.email,
-      phone: phone ?? this.phone,
-      status: status ?? this.status,
-      responsible: responsible ?? this.responsible,
-      lastContact: lastContact ?? this.lastContact,
-      notes: notes ?? this.notes,
-    );
-  }
-}
-
-/// Employee model
-class Employee {
-  final String id;
-  final String name;
-  final String email;
-  final String role; // 'Admin', 'Vendedor', 'Soporte', 'Marketing'
-  final String area; // 'Ventas', 'Marketing', 'Soporte', 'Administración'
-  final String status; // 'Activo', 'Inactivo'
-  final DateTime hireDate;
-
-  Employee({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.role,
-    required this.area,
-    required this.status,
-    required this.hireDate,
-  });
-}
-
-/// Activity model
-class Activity {
-  final String id;
-  final String type; // 'Llamada', 'Reunión', 'Email', 'Tarea', 'Nota'
-  final String description;
-  final String clientName;
-  final String responsible;
-  final DateTime timestamp;
-
-  Activity({
-    required this.id,
-    required this.type,
-    required this.description,
-    required this.clientName,
-    required this.responsible,
-    required this.timestamp,
-  });
-}
-
-/// Mock clients data (20-30 records)
-final List<Client> mockClients = [
-  Client(
-    id: 'client-001',
-    name: 'Juan Pérez',
-    company: 'Innovatech Solutions',
-    email: 'juan.perez@innovatech.com',
+final List<Attendee> mockAttendees = [
+  Attendee(
+    id: 'ATT-001',
+    name: 'Carlos Méndez Rivera',
+    email: 'carlos.mendez@techcorp.mx',
+    company: 'TechCorp México',
+    jobTitle: 'CTO',
     phone: '+52 55 1234 5678',
-    status: 'Activo',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 2)),
-    notes: 'Cliente premium, requiere atención personalizada',
+    ticketType: 'VIP',
+    checkedIn: true,
+    registrationDate: DateTime(2026, 2, 1, 10, 30),
+    checkInTime: DateTime(2026, 5, 15, 8, 45),
   ),
-  Client(
-    id: 'client-002',
-    name: 'María González',
-    company: 'TechStart México',
-    email: 'maria.gonzalez@techstart.mx',
-    phone: '+52 33 9876 5432',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 5)),
-    notes: 'Interesada en plan enterprise',
-  ),
-  Client(
-    id: 'client-003',
-    name: 'Roberto Sánchez',
-    company: 'Digital Marketing Pro',
-    email: 'roberto.sanchez@dmpro.com',
-    phone: '+52 81 5555 1234',
-    status: 'Prospecto',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 1)),
-    notes: 'Solicitó demo del producto',
-  ),
-  Client(
-    id: 'client-004',
-    name: 'Laura Martínez',
-    company: 'Constructora Moderna',
-    email: 'laura.martinez@constmoderna.com',
-    phone: '+52 55 4444 7890',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 8)),
-  ),
-  Client(
-    id: 'client-005',
-    name: 'Carlos Ramírez',
-    company: 'Logística Express',
-    email: 'carlos.ramirez@logexpress.com',
-    phone: '+52 33 7777 8888',
-    status: 'Activo',
-    responsible: 'Luis Romero',
-    lastContact: DateTime.now().subtract(const Duration(days: 3)),
-  ),
-  Client(
-    id: 'client-006',
-    name: 'Ana López',
-    company: 'Retail Solutions',
-    email: 'ana.lopez@retailsol.mx',
-    phone: '+52 81 2222 3333',
-    status: 'Inactivo',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 45)),
-    notes: 'Pausó contrato temporalmente',
-  ),
-  Client(
-    id: 'client-007',
-    name: 'Fernando Torres',
-    company: 'CloudTech Services',
-    email: 'fernando.torres@cloudtech.com',
-    phone: '+52 55 9999 0000',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 4)),
-  ),
-  Client(
-    id: 'client-008',
-    name: 'Patricia Hernández',
-    company: 'Finanzas Corporativas',
-    email: 'patricia.hernandez@fincorp.mx',
-    phone: '+52 33 1111 2222',
-    status: 'Prospecto',
-    responsible: 'Luis Romero',
-    lastContact: DateTime.now().subtract(const Duration(hours: 6)),
-  ),
-  Client(
-    id: 'client-009',
-    name: 'Miguel Ángel Cruz',
-    company: 'Desarrollos Inmobiliarios',
-    email: 'miguel.cruz@desinm.com',
-    phone: '+52 81 6666 7777',
-    status: 'Activo',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 7)),
-  ),
-  Client(
-    id: 'client-010',
-    name: 'Gabriela Moreno',
-    company: 'E-Commerce Plus',
-    email: 'gabriela.moreno@ecomplus.mx',
-    phone: '+52 55 3333 4444',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 1)),
-  ),
-  Client(
-    id: 'client-011',
-    name: 'Ricardo Vega',
-    company: 'Consultoría Estratégica',
-    email: 'ricardo.vega@consulest.com',
-    phone: '+52 33 8888 9999',
-    status: 'Activo',
-    responsible: 'Luis Romero',
-    lastContact: DateTime.now().subtract(const Duration(days: 10)),
-  ),
-  Client(
-    id: 'client-012',
-    name: 'Sofía Jiménez',
-    company: 'Marketing Digital 360',
-    email: 'sofia.jimenez@md360.mx',
-    phone: '+52 81 4444 5555',
-    status: 'Prospecto',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 2)),
-  ),
-  Client(
-    id: 'client-013',
-    name: 'Diego Castillo',
-    company: 'Soluciones Empresariales',
-    email: 'diego.castillo@solemp.com',
-    phone: '+52 55 7777 8888',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 6)),
-  ),
-  Client(
-    id: 'client-014',
-    name: 'Valeria Ruiz',
-    company: 'Tech Innovations Lab',
-    email: 'valeria.ruiz@techinnolab.mx',
-    phone: '+52 33 5555 6666',
-    status: 'Activo',
-    responsible: 'Luis Romero',
-    lastContact: DateTime.now().subtract(const Duration(days: 3)),
-  ),
-  Client(
-    id: 'client-015',
-    name: 'Andrés Mendoza',
-    company: 'Servicios Profesionales',
-    email: 'andres.mendoza@servprof.com',
-    phone: '+52 81 1111 2222',
-    status: 'Inactivo',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 60)),
-  ),
-  Client(
-    id: 'client-016',
-    name: 'Carolina Silva',
-    company: 'Diseño y Creatividad',
-    email: 'carolina.silva@disenocrea.mx',
-    phone: '+52 55 2222 3333',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 4)),
-  ),
-  Client(
-    id: 'client-017',
-    name: 'Javier Ortiz',
-    company: 'Automatización Industrial',
-    email: 'javier.ortiz@autind.com',
-    phone: '+52 33 6666 7777',
-    status: 'Activo',
-    responsible: 'Luis Romero',
-    lastContact: DateTime.now().subtract(const Duration(days: 9)),
-  ),
-  Client(
-    id: 'client-018',
-    name: 'Daniela Flores',
-    company: 'Healthcare Solutions',
-    email: 'daniela.flores@healthsol.mx',
-    phone: '+52 81 8888 9999',
-    status: 'Prospecto',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(hours: 12)),
-  ),
-  Client(
-    id: 'client-019',
-    name: 'Alejandro Navarro',
-    company: 'Logística Inteligente',
-    email: 'alejandro.navarro@logint.com',
-    phone: '+52 55 4444 5555',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 5)),
-  ),
-  Client(
-    id: 'client-020',
-    name: 'Isabella Rojas',
-    company: 'StartUp Accelerator',
-    email: 'isabella.rojas@startupaccel.mx',
-    phone: '+52 33 9999 0000',
-    status: 'Activo',
-    responsible: 'Luis Romero',
-    lastContact: DateTime.now().subtract(const Duration(days: 2)),
-  ),
-  Client(
-    id: 'client-021',
-    name: 'Héctor Vargas',
-    company: 'Energías Renovables',
-    email: 'hector.vargas@enrenovables.com',
-    phone: '+52 81 3333 4444',
-    status: 'Activo',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 11)),
-  ),
-  Client(
-    id: 'client-022',
-    name: 'Camila Reyes',
-    company: 'Asesoría Legal Pro',
-    email: 'camila.reyes@aselegalpro.mx',
-    phone: '+52 55 6666 7777',
-    status: 'Prospecto',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 1)),
-  ),
-  Client(
-    id: 'client-023',
-    name: 'Sebastián Delgado',
-    company: 'Software Factory',
-    email: 'sebastian.delgado@softfactory.com',
-    phone: '+52 33 2222 3333',
-    status: 'Activo',
-    responsible: 'Luis Romero',
-    lastContact: DateTime.now().subtract(const Duration(days: 7)),
-  ),
-  Client(
-    id: 'client-024',
-    name: 'Mariana Castro',
-    company: 'Capacitación Empresarial',
-    email: 'mariana.castro@capaemp.mx',
-    phone: '+52 81 5555 6666',
-    status: 'Activo',
-    responsible: 'Carlos Mendoza',
-    lastContact: DateTime.now().subtract(const Duration(days: 4)),
-  ),
-  Client(
-    id: 'client-025',
-    name: 'Pablo Morales',
-    company: 'Arquitectura Moderna',
-    email: 'pablo.morales@arquimod.com',
-    phone: '+52 55 8888 9999',
-    status: 'Activo',
-    responsible: 'Ana Torres',
-    lastContact: DateTime.now().subtract(const Duration(days: 6)),
-  ),
-];
-
-/// Mock employees data (10-15 records)
-final List<Employee> mockEmployees = [
-  Employee(
-    id: 'emp-001',
-    name: 'Carlos Mendoza',
-    email: 'carlos.mendoza@democorp.com',
-    role: 'Vendedor Senior',
-    area: 'Ventas',
-    status: 'Activo',
-    hireDate: DateTime(2022, 3, 15),
-  ),
-  Employee(
-    id: 'emp-002',
-    name: 'Ana Torres',
-    email: 'ana.torres@democorp.com',
-    role: 'Vendedor',
-    area: 'Ventas',
-    status: 'Activo',
-    hireDate: DateTime(2023, 1, 10),
-  ),
-  Employee(
-    id: 'emp-003',
-    name: 'Luis Romero',
-    email: 'luis.romero@democorp.com',
-    role: 'Vendedor',
-    area: 'Ventas',
-    status: 'Activo',
-    hireDate: DateTime(2023, 6, 20),
-  ),
-  Employee(
-    id: 'emp-004',
+  Attendee(
+    id: 'ATT-002',
     name: 'María Fernanda López',
-    email: 'mf.lopez@democorp.com',
-    role: 'Gerente de Ventas',
-    area: 'Ventas',
-    status: 'Activo',
-    hireDate: DateTime(2021, 8, 5),
+    email: 'mf.lopez@innovatech.com',
+    company: 'InnovaTech Solutions',
+    jobTitle: 'CEO',
+    phone: '+52 55 2345 6789',
+    ticketType: 'VIP',
+    checkedIn: true,
+    registrationDate: DateTime(2026, 2, 2, 14, 15),
+    checkInTime: DateTime(2026, 5, 15, 8, 30),
   ),
-  Employee(
-    id: 'emp-005',
-    name: 'Roberto González',
-    email: 'roberto.gonzalez@democorp.com',
-    role: 'Especialista en Marketing',
-    area: 'Marketing',
-    status: 'Activo',
-    hireDate: DateTime(2022, 11, 12),
+  Attendee(
+    id: 'ATT-003',
+    name: 'Roberto Sánchez Vargas',
+    email: 'r.sanchez@digitalwave.io',
+    company: 'Digital Wave',
+    jobTitle: 'Director de Innovación',
+    phone: '+52 55 3456 7890',
+    ticketType: 'VIP',
+    checkedIn: false,
+    registrationDate: DateTime(2026, 2, 3, 9, 45),
   ),
-  Employee(
-    id: 'emp-006',
-    name: 'Sandra Martínez',
-    email: 'sandra.martinez@democorp.com',
-    role: 'Coordinador de Marketing',
-    area: 'Marketing',
-    status: 'Activo',
-    hireDate: DateTime(2023, 2, 28),
+  Attendee(
+    id: 'ATT-004',
+    name: 'Miguel Ángel Reyes',
+    email: 'miguel.reyes@gmail.com',
+    jobTitle: 'Desarrollador Full Stack',
+    phone: '+52 55 4567 8901',
+    ticketType: 'General',
+    checkedIn: true,
+    registrationDate: DateTime(2026, 1, 28, 14, 20),
+    checkInTime: DateTime(2026, 5, 15, 9, 15),
   ),
-  Employee(
-    id: 'emp-007',
-    name: 'José Luis Ramírez',
-    email: 'joseluis.ramirez@democorp.com',
-    role: 'Soporte Técnico',
-    area: 'Soporte',
-    status: 'Activo',
-    hireDate: DateTime(2023, 4, 15),
-  ),
-  Employee(
-    id: 'emp-008',
-    name: 'Lucía Hernández',
-    email: 'lucia.hernandez@democorp.com',
-    role: 'Soporte Técnico',
-    area: 'Soporte',
-    status: 'Activo',
-    hireDate: DateTime(2023, 7, 1),
-  ),
-  Employee(
-    id: 'emp-009',
-    name: 'Pedro Sánchez',
-    email: 'pedro.sanchez@democorp.com',
-    role: 'Administrador de Sistemas',
-    area: 'Administración',
-    status: 'Activo',
-    hireDate: DateTime(2021, 5, 20),
-  ),
-  Employee(
-    id: 'emp-010',
-    name: 'Admin Demo',
-    email: 'admin@democorp.com',
-    role: 'Administrador',
-    area: 'Administración',
-    status: 'Activo',
-    hireDate: DateTime(2021, 1, 1),
-  ),
-  Employee(
-    id: 'emp-011',
-    name: 'Elena Jiménez',
-    email: 'elena.jimenez@democorp.com',
-    role: 'Recursos Humanos',
-    area: 'Administración',
-    status: 'Activo',
-    hireDate: DateTime(2022, 9, 10),
-  ),
-  Employee(
-    id: 'emp-012',
-    name: 'Miguel Torres',
-    email: 'miguel.torres@democorp.com',
-    role: 'Contador',
-    area: 'Administración',
-    status: 'Activo',
-    hireDate: DateTime(2022, 7, 25),
+  Attendee(
+    id: 'ATT-005',
+    name: 'Diego Martínez López',
+    email: 'diego.martinez@unam.mx',
+    company: 'UNAM',
+    jobTitle: 'Estudiante de Ingeniería',
+    phone: '+52 55 5678 9012',
+    ticketType: 'Estudiante',
+    checkedIn: false,
+    registrationDate: DateTime(2026, 2, 5, 9, 0),
   ),
 ];
 
-/// Mock activities data
-final List<Activity> mockActivities = [
-  Activity(
-    id: 'act-001',
-    type: 'Llamada',
-    description: 'Seguimiento de propuesta comercial',
-    clientName: 'Juan Pérez - Innovatech Solutions',
-    responsible: 'Carlos Mendoza',
-    timestamp: DateTime.now().subtract(const Duration(hours: 2)),
+/// ============================================================================
+/// SESSIONS DATA
+/// ============================================================================
+
+final List<Session> mockSessions = [
+  // Day 1 - May 15, 2026
+  Session(
+    id: 'SES-001',
+    title: 'El Futuro de la Inteligencia Artificial en Latinoamérica',
+    speaker: 'Dr. Ana Gabriela Torres',
+    speakerTitle: 'PhD en IA',
+    speakerCompany: 'CloudMX',
+    type: SessionType.keynote,
+    room: 'Auditorio Principal',
+    startTime: DateTime(2026, 5, 15, 9, 0),
+    endTime: DateTime(2026, 5, 15, 10, 30),
+    capacity: 500,
+    enrolled: 487,
+    description:
+        'Una visión integral sobre el impacto de la IA en el desarrollo tecnológico de la región.',
+    tags: ['IA', 'Machine Learning', 'Innovación'],
   ),
-  Activity(
-    id: 'act-002',
-    type: 'Reunión',
-    description: 'Demo del producto',
-    clientName: 'Roberto Sánchez - Digital Marketing Pro',
-    responsible: 'Carlos Mendoza',
-    timestamp: DateTime.now().subtract(const Duration(hours: 5)),
+  Session(
+    id: 'SES-002',
+    title: 'Desarrollo de Aplicaciones Cloud Native con Kubernetes',
+    speaker: 'Ing. Roberto Sánchez Vargas',
+    speakerTitle: 'Director de Innovación',
+    speakerCompany: 'Digital Wave',
+    type: SessionType.workshop,
+    room: 'Sala A',
+    startTime: DateTime(2026, 5, 15, 11, 0),
+    endTime: DateTime(2026, 5, 15, 13, 0),
+    capacity: 80,
+    enrolled: 76,
+    description:
+        'Workshop práctico sobre arquitectura cloud native y orquestación de contenedores.',
+    tags: ['Kubernetes', 'DevOps', 'Cloud'],
   ),
-  Activity(
-    id: 'act-003',
-    type: 'Email',
-    description: 'Envío de cotización',
-    clientName: 'María González - TechStart México',
-    responsible: 'Ana Torres',
-    timestamp: DateTime.now().subtract(const Duration(hours: 8)),
+  Session(
+    id: 'SES-003',
+    title: 'Ciberseguridad: Protegiendo tu Infraestructura Digital',
+    speaker: 'Gabriela Morales Cruz',
+    speakerTitle: 'Security Expert',
+    speakerCompany: 'Cyber Protect',
+    type: SessionType.workshop,
+    room: 'Sala B',
+    startTime: DateTime(2026, 5, 15, 11, 0),
+    endTime: DateTime(2026, 5, 15, 13, 0),
+    capacity: 60,
+    enrolled: 58,
+    description:
+        'Estrategias y herramientas para proteger tus sistemas contra amenazas modernas.',
+    tags: ['Seguridad', 'Hacking Ético', 'Infraestructura'],
   ),
-  Activity(
-    id: 'act-004',
-    type: 'Tarea',
-    description: 'Preparar presentación ejecutiva',
-    clientName: 'Patricia Hernández - Finanzas Corporativas',
-    responsible: 'Luis Romero',
-    timestamp: DateTime.now().subtract(const Duration(days: 1)),
+  Session(
+    id: 'SES-004',
+    title: 'Panel: El Estado del Desarrollo de Software en México',
+    speaker: 'Luis Alberto Ramírez',
+    speakerTitle: 'CEO',
+    speakerCompany: 'Software Dev MX',
+    type: SessionType.panel,
+    room: 'Auditorio Principal',
+    startTime: DateTime(2026, 5, 15, 14, 0),
+    endTime: DateTime(2026, 5, 15, 15, 30),
+    capacity: 500,
+    enrolled: 423,
+    description:
+        'Líderes de la industria discuten el presente y futuro del desarrollo de software en México.',
+    tags: ['Desarrollo', 'Industria', 'Tendencias'],
   ),
-  Activity(
-    id: 'act-005',
-    type: 'Llamada',
-    description: 'Check-in mensual',
-    clientName: 'Fernando Torres - CloudTech Services',
-    responsible: 'Ana Torres',
-    timestamp: DateTime.now().subtract(const Duration(days: 1, hours: 3)),
+  Session(
+    id: 'SES-005',
+    title: 'Networking Coffee Break',
+    speaker: 'Evento Social',
+    type: SessionType.networking,
+    room: 'Terraza Principal',
+    startTime: DateTime(2026, 5, 15, 15, 30),
+    endTime: DateTime(2026, 5, 15, 16, 30),
+    capacity: 600,
+    enrolled: 512,
+    description: 'Espacio de networking informal con café y bocadillos.',
+    tags: ['Networking', 'Social'],
   ),
-  Activity(
-    id: 'act-006',
-    type: 'Reunión',
-    description: 'Renovación de contrato',
-    clientName: 'Laura Martínez - Constructora Moderna',
-    responsible: 'Ana Torres',
-    timestamp: DateTime.now().subtract(const Duration(days: 2)),
+  // Day 2 - May 16, 2026
+  Session(
+    id: 'SES-006',
+    title: 'Blockchain y el Futuro de las Transacciones Digitales',
+    speaker: 'Fernando Castillo Ruiz',
+    speakerTitle: 'Blockchain Expert',
+    speakerCompany: 'Blockchain México',
+    type: SessionType.keynote,
+    room: 'Auditorio Principal',
+    startTime: DateTime(2026, 5, 16, 9, 0),
+    endTime: DateTime(2026, 5, 16, 10, 30),
+    capacity: 500,
+    enrolled: 445,
+    description:
+        'Explorando las aplicaciones prácticas de blockchain más allá de las criptomonedas.',
+    tags: ['Blockchain', 'Criptomonedas', 'FinTech'],
   ),
-  Activity(
-    id: 'act-007',
-    type: 'Email',
-    description: 'Resolución de dudas técnicas',
-    clientName: 'Carlos Ramírez - Logística Express',
-    responsible: 'Luis Romero',
-    timestamp: DateTime.now().subtract(const Duration(days: 2, hours: 6)),
-  ),
-  Activity(
-    id: 'act-008',
-    type: 'Nota',
-    description: 'Cliente solicitó información adicional',
-    clientName: 'Daniela Flores - Healthcare Solutions',
-    responsible: 'Carlos Mendoza',
-    timestamp: DateTime.now().subtract(const Duration(days: 3)),
+  Session(
+    id: 'SES-007',
+    title: 'IoT: Conectando el Mundo Físico y Digital',
+    speaker: 'Daniela Rojas Martínez',
+    speakerTitle: 'IoT Architect',
+    speakerCompany: 'IoT World',
+    type: SessionType.workshop,
+    room: 'Sala A',
+    startTime: DateTime(2026, 5, 16, 11, 0),
+    endTime: DateTime(2026, 5, 16, 13, 0),
+    capacity: 70,
+    enrolled: 65,
+    description:
+        'Diseño e implementación de soluciones IoT escalables y seguras.',
+    tags: ['IoT', 'Sensores', 'Edge Computing'],
   ),
 ];
 
-/// Dashboard KPIs
-class DashboardKPIs {
-  static const int activeClients = 247;
-  static const int openOpportunities = 32;
-  static const int monthlyActivities = 156;
-  static const String estimatedSales = '\$284,500';
-  static const double conversionRate = 68.5;
-  static const int newClientsThisMonth = 8;
-  static const int pendingTasks = 15;
+/// ============================================================================
+/// SALES STATISTICS (for Dashboard KPIs and Charts)
+/// ============================================================================
+
+class TicketSalesStats {
+  final int totalTicketsSold;
+  final double totalRevenue;
+  final int registeredAttendees;
+  final double occupancyRate;
+  final int checkedInAttendees;
+
+  TicketSalesStats({
+    required this.totalTicketsSold,
+    required this.totalRevenue,
+    required this.registeredAttendees,
+    required this.occupancyRate,
+    required this.checkedInAttendees,
+  });
 }
 
-/// Chart data for dashboard
-class ChartData {
-  final String label;
-  final double value;
+// Calculate stats from mockTickets
+final ticketSalesStats = TicketSalesStats(
+  totalTicketsSold:
+      mockTickets.where((t) => t.status == TicketStatus.paid).length,
+  totalRevenue: mockTickets
+      .where((t) => t.status == TicketStatus.paid)
+      .fold(0.0, (sum, ticket) => sum + ticket.price),
+  registeredAttendees: mockAttendees.length,
+  occupancyRate: 78.5, // Simulated event capacity percentage
+  checkedInAttendees: mockAttendees.where((a) => a.checkedIn).length,
+);
 
-  ChartData(this.label, this.value);
+// Daily sales data for charts
+class DailySales {
+  final DateTime date;
+  final int ticketsSold;
+  final double revenue;
+
+  DailySales({
+    required this.date,
+    required this.ticketsSold,
+    required this.revenue,
+  });
 }
 
-/// Activity data for last 7 days (for charts)
-final List<ChartData> mockActivityChartData = [
-  ChartData('Lun', 18),
-  ChartData('Mar', 24),
-  ChartData('Mié', 22),
-  ChartData('Jue', 28),
-  ChartData('Vie', 20),
-  ChartData('Sáb', 8),
-  ChartData('Dom', 5),
+final List<DailySales> mockDailySales = [
+  DailySales(
+    date: DateTime(2026, 1, 28),
+    ticketsSold: 15,
+    revenue: 35700.0,
+  ),
+  DailySales(
+    date: DateTime(2026, 1, 29),
+    ticketsSold: 22,
+    revenue: 52800.0,
+  ),
+  DailySales(
+    date: DateTime(2026, 1, 30),
+    ticketsSold: 18,
+    revenue: 43200.0,
+  ),
+  DailySales(
+    date: DateTime(2026, 1, 31),
+    ticketsSold: 12,
+    revenue: 28800.0,
+  ),
+  DailySales(
+    date: DateTime(2026, 2, 1),
+    ticketsSold: 25,
+    revenue: 71500.0,
+  ),
+  DailySales(
+    date: DateTime(2026, 2, 2),
+    ticketsSold: 20,
+    revenue: 48000.0,
+  ),
+  DailySales(
+    date: DateTime(2026, 2, 3),
+    ticketsSold: 16,
+    revenue: 38400.0,
+  ),
 ];
 
-/// Clients by status (for pie chart)
-final List<ChartData> mockClientsByStatus = [
-  ChartData('Activos', 19),
-  ChartData('Prospectos', 4),
-  ChartData('Inactivos', 2),
+// Ticket type distribution for pie chart
+class TicketTypeDistribution {
+  final String type;
+  final int count;
+  final double revenue;
+
+  TicketTypeDistribution({
+    required this.type,
+    required this.count,
+    required this.revenue,
+  });
+}
+
+final List<TicketTypeDistribution> mockTicketTypeDistribution = [
+  TicketTypeDistribution(
+    type: 'General',
+    count: mockTickets
+        .where((t) =>
+            t.type == TicketType.general && t.status == TicketStatus.paid)
+        .length,
+    revenue: mockTickets
+        .where((t) =>
+            t.type == TicketType.general && t.status == TicketStatus.paid)
+        .fold(0.0, (sum, t) => sum + t.price),
+  ),
+  TicketTypeDistribution(
+    type: 'VIP',
+    count: mockTickets
+        .where((t) => t.type == TicketType.vip && t.status == TicketStatus.paid)
+        .length,
+    revenue: mockTickets
+        .where((t) => t.type == TicketType.vip && t.status == TicketStatus.paid)
+        .fold(0.0, (sum, t) => sum + t.price),
+  ),
+  TicketTypeDistribution(
+    type: 'Estudiante',
+    count: mockTickets
+        .where((t) =>
+            t.type == TicketType.student && t.status == TicketStatus.paid)
+        .length,
+    revenue: mockTickets
+        .where((t) =>
+            t.type == TicketType.student && t.status == TicketStatus.paid)
+        .fold(0.0, (sum, t) => sum + t.price),
+  ),
 ];
