@@ -78,11 +78,8 @@ final GoRouter router = GoRouter(
       name: 'reports',
       pageBuilder: (context, state) => NoTransitionPage(
         key: state.pageKey,
-        child: MainContainerPage(
-          child: _buildTemporaryPage(
-            'Reportes y Estadísticas',
-            'Gráficos Syncfusion avanzados con filtros y análisis',
-          ),
+        child: const MainContainerPage(
+          child: ReportsPage(),
         ),
       ),
     ),
