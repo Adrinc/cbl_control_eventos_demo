@@ -9,9 +9,9 @@ import 'package:control_eventos_demo/helpers/globals.dart';
 // Pages
 import 'package:control_eventos_demo/pages/page_not_found.dart';
 import 'package:control_eventos_demo/pages/main_container/main_container_page.dart';
-// Dashboard, Tickets, Attendees, Agenda, Reports, Settings (will be created in next phases)
-// import 'package:control_eventos_demo/pages/dashboard/dashboard_page.dart';
-// import 'package:control_eventos_demo/pages/tickets/tickets_page.dart';
+import 'package:control_eventos_demo/pages/dashboard/dashboard_page.dart';
+import 'package:control_eventos_demo/pages/tickets/tickets_page.dart';
+// Attendees, Agenda, Reports, Settings (will be created in next phases)
 // import 'package:control_eventos_demo/pages/attendees/attendees_page.dart';
 // import 'package:control_eventos_demo/pages/agenda/agenda_page.dart';
 // import 'package:control_eventos_demo/pages/reports/reports_page.dart';
@@ -29,11 +29,8 @@ final GoRouter router = GoRouter(
       name: 'dashboard',
       pageBuilder: (context, state) => NoTransitionPage(
         key: state.pageKey,
-        child: MainContainerPage(
-          child: _buildTemporaryPage(
-            'Dashboard',
-            'Vista de KPIs, gráficos de ventas y estadísticas del evento',
-          ),
+        child: const MainContainerPage(
+          child: DashboardPage(),
         ),
       ),
     ),
@@ -44,11 +41,8 @@ final GoRouter router = GoRouter(
       name: 'tickets',
       pageBuilder: (context, state) => NoTransitionPage(
         key: state.pageKey,
-        child: MainContainerPage(
-          child: _buildTemporaryPage(
-            'Gestión de Tickets',
-            'PlutoGrid con tickets (General, VIP, Estudiante) y formulario CRUD',
-          ),
+        child: const MainContainerPage(
+          child: TicketsPage(),
         ),
       ),
     ),

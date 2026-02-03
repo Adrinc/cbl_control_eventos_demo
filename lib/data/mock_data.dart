@@ -3,6 +3,7 @@
 /// NO backend connections, NO authentication, NO persistence
 library;
 
+import 'package:flutter/material.dart';
 import 'package:control_eventos_demo/models/models.dart';
 
 /// ============================================================================
@@ -462,11 +463,13 @@ class TicketTypeDistribution {
   final String type;
   final int count;
   final double revenue;
+  final Color? color;
 
   TicketTypeDistribution({
     required this.type,
     required this.count,
     required this.revenue,
+    this.color,
   });
 }
 
