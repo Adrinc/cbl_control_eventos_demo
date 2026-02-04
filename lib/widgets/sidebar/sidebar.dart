@@ -27,7 +27,11 @@ class _SidebarState extends State<Sidebar> {
   Future<void> _launchCBLunaUrl() async {
     final uri = Uri.parse(cblunaUrl);
     if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.platformDefault);
+      await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+        webOnlyWindowName: '_self', // Abrir en la misma ventana
+      );
     }
   }
 
@@ -197,12 +201,6 @@ class _SidebarState extends State<Sidebar> {
                   route: reportsRoute,
                   isCollapsed: _isCollapsed,
                 ),
-                SidebarItem(
-                  icon: Icons.settings_rounded,
-                  label: 'Configuración',
-                  route: settingsRoute,
-                  isCollapsed: _isCollapsed,
-                ),
               ],
             ),
           ),
@@ -253,7 +251,7 @@ class _SidebarState extends State<Sidebar> {
                             if (!_isCollapsed) ...[
                               const SizedBox(width: 12),
                               Text(
-                                'Salir a CBLuna',
+                                'Salir de la demo',
                                 style: GoogleFonts.poppins(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,

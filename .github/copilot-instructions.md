@@ -37,6 +37,10 @@
 - **URL Strategy**: Uses `url_strategy: ^0.2.0` to remove `#` from web URLs (configured in `main()`)
 - **No Authentication**: Direct access to all pages - no login required
 - **No Transition Animations**: Use `NoTransitionPage` or custom `pageBuilder` with `Duration.zero` for instant page switching
+- **Navigation Implementation**:
+  - **Sidebar (Desktop)**: Uses `context.go(route)` + `navigationProvider.setCurrentRoute(route)` in `SidebarItem`
+  - **Mobile Navbar (Drawer)**: Uses `context.go(route)` + `Navigator.of(context).pop()` to close drawer after navigation
+  - **CRITICAL**: Always use BOTH `context.go()` for actual navigation AND provider update for UI state sync
 - Routes:
   - `/` → Dashboard (landing page with KPIs and charts)
   - `/tickets` → Ticket management (PlutoGrid on desktop, Cards on mobile)
@@ -68,7 +72,8 @@
     - Surface: `#1E293B` (Slate)
     - Text Primary: `#F1F5F9` (Off-white)
     - Text Secondary: `#94A3B8` (Light gray)
-- **Toggle**: Manual light/dark mode toggle in sidebar/header
+- **Toggle Location**: Theme toggle button ONLY in `PageHeader` (removed from Sidebar and MobileNavbar to avoid duplicates)
+- **Theme Connection**: `ThemeProvider` connected to `MaterialApp.router` via `context.watch<ThemeProvider>()` in `main.dart`
 - **Storage**: Theme preference saved via `SharedPreferences` under key `__theme_mode__`
 - **Font**: Uses `google_fonts: ^6.2.1` with Poppins as primary font
 - **Design Elements**: Rounded borders (8-12px), elevation/shadows for depth, bold text for emphasis
@@ -173,7 +178,7 @@ lib/
 ## Critical Dependencies & Integration Points
 
 ### UI Libraries
-- **pluto_grid**: Data tables for desktop (with column expansion + pagination enabled by default)
+- **pluto_grid**: Data tables for desktop with `PlutoLazyPagination` (15 rows per page)
 - **syncfusion_flutter_charts**: Professional charts for dashboard and reports (line, pie, bar, donut)
 - **google_fonts**: Typography via Poppins font
 - **provider**: State management
@@ -188,10 +193,43 @@ lib/
 - **Responsive Design**:
   - Desktop (>768px): PlutoGrid tables, collapsible sidebar
   - Mobile (≤768px): Card layouts, hamburger navbar
-- **PlutoGrid Defaults**: Column expansion + pagination enabled
-- **Date Format**: "16 de enero del 2026 a las 17:30" (Spanish locale)
-- **Exit Button**: Redirects to https://cbluna.com/ in same window
+- **PlutoGrid Configuration**:
+  - Use `PlutoLazyPagination` with `pageSizeToMove: 15` for pagination
+  - Pass `rows: []` to PlutoGrid (empty) - data loaded via `fetch` callback
+  - Add `ValueKey` with `themeMode` to force rebuild on theme change
+  - See "Creating a PlutoGrid Table" section for full implementation
+- **Date Format**: Spanish locale with full month name
+  - **Full DateTime**: "3 de enero del 2026 a las 13:30"
+  - **Date only**: "3 de enero del 2026"
+  - **Function**: Use `formatDateTimeFull()` from `lib/functions/date_format_event.dart`
+  - **Implementation example**:
+    ```dart
+    String formatDateTimeFull(DateTime date) {
+      final months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+                      'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      final day = date.day;
+      final month = months[date.month - 1];
+      final year = date.year;
+      final hour = date.hour.toString().padLeft(2, '0');
+      final minute = date.minute.toString().padLeft(2, '0');
+      return '$day de $month del $year a las $hour:$minute';
+    }
+    ```
+- **Exit Button**: "Salir de la demo" - Redirects to https://cbluna.com/ in same window
+  - Use `webOnlyWindowName: '_self'` with `launchUrl()` to open in same tab
+  - Implementation:
+    ```dart
+    await launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication,
+      webOnlyWindowName: '_self', // Opens in same window
+    );
+    ```
 - **Professional Design**: Rounded borders (8-12px), elevation shadows, bold emphasis, icons in tables
+- **Sidebar**:
+  - Collapsible: 80px collapsed, 280px expanded
+  - Adjust padding when collapsed (e.g., `horizontal: _isCollapsed ? 8 : 16`)
+  - Contains "DEMO" badge with warning color styling
 
 ## Important Conventions
 
@@ -266,12 +304,229 @@ flutter build ios --release      # iOS
 ### Creating a PlutoGrid Table (Desktop)
 1. Import `pluto_grid` package
 2. Define `PlutoColumn` list with field names, types, and renderers
-3. Convert model data to `PlutoRow` list
+3. Create `_buildRows()` method to convert model data to `PlutoRow` list
 4. Instantiate `PlutoGrid` with:
+   - `key: ValueKey('grid_name_$themeMode')` - Force rebuild on theme change
    - `columns`: Column definitions
-   - `rows`: Row data
-   - `configuration`: Set `columnSizeConfig` (auto-resize) and pagination
-5. Add action buttons using cell renderers for edit/delete
+   - `rows: []` - EMPTY array (PlutoLazyPagination loads data)
+   - `configuration`: Set `columnSizeConfig` (auto-resize) and styles
+5. Configure pagination with `createFooter`:
+```dart
+createFooter: (stateManager) {
+  return PlutoLazyPagination(
+    stateManager: stateManager,
+    pageSizeToMove: 15,  // 15 rows per page
+    initialPage: 1,
+    initialFetch: true,
+    fetchWithSorting: true,
+    fetchWithFiltering: true,
+    fetch: (PlutoLazyPaginationRequest request) async {
+      final allRows = _buildRows(items, theme);
+      final pageSize = 15;
+      final startIndex = (request.page - 1) * pageSize;
+      final endIndex = startIndex + pageSize > allRows.length 
+          ? allRows.length 
+          : startIndex + pageSize;
+      final pageRows = allRows.sublist(startIndex, endIndex);
+      return PlutoLazyPaginationResponse(
+        totalPage: (allRows.length / pageSize).ceil(),
+        rows: pageRows,
+      );
+    },
+  );
+},
+```
+6. Add action buttons using cell renderers for edit/delete
+7. **IMPORTANT**: Get `themeMode` via `Theme.of(context).brightness` for the ValueKey
+
+### PlutoGrid Design Standards
+
+#### Container & Borders
+- **Wrap in Container** with rounded corners and shadow:
+```dart
+Container(
+  decoration: BoxDecoration(
+    color: theme.secondaryBackground,
+    borderRadius: BorderRadius.circular(12),
+    border: Border.all(color: theme.tertiaryBackground, width: 1),
+    boxShadow: [
+      BoxShadow(
+        color: theme.primaryText.withOpacity(0.05),
+        blurRadius: 10,
+        offset: const Offset(0, 4),
+      ),
+    ],
+  ),
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(12),
+    child: PlutoGrid(...),
+  ),
+)
+```
+
+#### Column Auto-Sizing
+- **Always use** `PlutoAutoSizeMode.scale` for automatic column width adjustment:
+```dart
+configuration: PlutoGridConfiguration(
+  columnSize: const PlutoGridColumnSizeConfig(
+    autoSizeMode: PlutoAutoSizeMode.scale,
+    resizeMode: PlutoResizeMode.normal,
+  ),
+  // ... styles
+)
+```
+
+#### Style Configuration
+```dart
+style: PlutoGridStyleConfig(
+  gridBackgroundColor: theme.secondaryBackground,
+  activatedColor: theme.primaryColor.withOpacity(0.1),
+  checkedColor: theme.primaryColor.withOpacity(0.3),
+  cellTextStyle: GoogleFonts.poppins(fontSize: 13, color: theme.primaryText),
+  columnTextStyle: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600, color: theme.primaryText),
+  menuBackgroundColor: theme.secondaryBackground,
+  gridBorderColor: theme.tertiaryBackground,
+  borderColor: theme.tertiaryBackground,
+  activatedBorderColor: theme.primaryColor,
+  rowColor: theme.secondaryBackground,
+  oddRowColor: theme.primaryBackground,
+  evenRowColor: theme.secondaryBackground,
+  columnHeight: 48,
+  rowHeight: 56,
+)
+```
+
+#### Avatar/Image Column Pattern
+- **If image available**: Show image in `CircleAvatar`
+- **If NO image**: Show first letter of name in colored `CircleAvatar`
+```dart
+PlutoColumn(
+  title: 'Nombre',
+  field: 'name',
+  renderer: (rendererContext) {
+    final item = rendererContext.row.cells['_itemObj']?.value as MyModel;
+    return Row(
+      children: [
+        const SizedBox(width: 8),
+        CircleAvatar(
+          radius: 22,
+          backgroundColor: theme.primaryColor.withOpacity(0.15),
+          backgroundImage: item.photoUrl != null 
+              ? NetworkImage(item.photoUrl!) 
+              : null,
+          child: item.photoUrl == null
+              ? Text(
+                  item.name.isNotEmpty ? item.name[0].toUpperCase() : '?',
+                  style: TextStyle(
+                    color: theme.primaryColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                )
+              : null,
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            item.name,
+            style: GoogleFonts.poppins(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: theme.primaryText,
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  },
+),
+```
+
+#### Actions Column Pattern
+- **Edit button**: Primary color with rounded container
+- **Delete button**: Error/red color with rounded container
+- **Optional**: More options via `PopupMenuButton`
+```dart
+PlutoColumn(
+  title: 'Acciones',
+  field: 'actions',
+  width: 120,
+  enableSorting: false,
+  enableColumnDrag: false,
+  enableContextMenu: false,
+  renderer: (rendererContext) {
+    final item = rendererContext.row.cells['_itemObj']?.value as MyModel;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        // Edit button
+        InkWell(
+          onTap: () => _editItem(context, item),
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: theme.primaryColor.withOpacity(0.1),
+              border: Border.all(color: theme.primaryColor.withOpacity(0.3), width: 1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(Icons.edit_outlined, size: 20, color: theme.primaryColor),
+          ),
+        ),
+        const SizedBox(width: 8),
+        // Delete button
+        InkWell(
+          onTap: () => _deleteItem(context, item),
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: theme.error.withOpacity(0.1),
+              border: Border.all(color: theme.error.withOpacity(0.3), width: 1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(Icons.delete_outline, size: 20, color: theme.error),
+          ),
+        ),
+      ],
+    );
+  },
+),
+```
+
+#### Status Badge Column Pattern
+```dart
+renderer: (rendererContext) {
+  final status = rendererContext.cell.value as String;
+  Color statusColor = status == 'Activo' ? theme.success : theme.warning;
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    decoration: BoxDecoration(
+      color: statusColor.withOpacity(0.1),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.circle, size: 8, color: statusColor),
+        const SizedBox(width: 6),
+        Text(status, style: TextStyle(color: statusColor, fontWeight: FontWeight.w600)),
+      ],
+    ),
+  );
+}
+```
+
+#### Hidden Object Column
+- **Always include** a hidden column with the full object for actions:
+```dart
+// In _buildRows():
+'_itemObj': PlutoCell(value: item),  // Full object for renderers
+
+// In column renderer:
+final item = rendererContext.row.cells['_itemObj']?.value as MyModel;
+```
 
 ### Creating Card Layout (Mobile)
 1. Create custom Card widget in `lib/widgets/` (e.g., `ticket_card.dart`)
@@ -291,13 +546,15 @@ flutter build ios --release      # iOS
 2. **Temporal CRUD**: Users can create/edit/delete records, but changes lost on refresh
 3. **Mock data only**: All data in [lib/data/mock_data.dart](lib/data/mock_data.dart) - operations in-memory
 4. **No authentication**: Direct access to all pages - no login page
-5. **PlutoGrid**: Desktop tables with column expansion + pagination enabled by default
+5. **PlutoGrid**: Desktop tables with `PlutoLazyPagination` - pass `rows: []` and load via `fetch` callback
 6. **Syncfusion Charts**: Primary charting library for dashboard graphs (line, pie, bar)
 7. **Responsive**: Desktop uses PlutoGrid + sidebar; Mobile uses Cards + hamburger navbar
 8. **Professional Design**: Rounded corners, shadows, bold text, icons, elegant color palette
 9. **Date Formatting**: Use "16 de enero del 2026 a las 17:30" format (Spanish)
 10. **Exit Button**: Opens https://cbluna.com/ in same window (url_launcher)
-11. **Theme Toggle**: Manual light/dark mode switch in UI (not automatic per dashboard)
+11. **Theme Toggle**: ONLY in PageHeader - uses `context.watch<ThemeProvider>()` in main.dart
+12. **Navigation**: Use `context.go(route)` + `provider.setCurrentRoute(route)` together
+13. **PlutoGrid Theme**: Add `ValueKey('grid_$themeMode')` to force rebuild on theme change
 
 ## Quick Links
 - **Demo Purpose**: Showcase CBLuna's event management and ticketing system capabilities

@@ -15,7 +15,11 @@ class MobileNavbar extends StatelessWidget {
   Future<void> _launchCBLunaUrl() async {
     final uri = Uri.parse(cblunaUrl);
     if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.platformDefault);
+      await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+        webOnlyWindowName: '_self', // Abrir en la misma ventana
+      );
     }
   }
 
@@ -153,17 +157,6 @@ class MobileNavbar extends StatelessWidget {
                     Navigator.of(context).pop();
                   },
                 ),
-                _NavItem(
-                  icon: Icons.settings_rounded,
-                  label: 'Configuración',
-                  route: settingsRoute,
-                  isActive: navigationProvider.currentRoute == settingsRoute,
-                  onTap: () {
-                    navigationProvider.setCurrentRoute(settingsRoute);
-                    context.go(settingsRoute);
-                    Navigator.of(context).pop();
-                  },
-                ),
               ],
             ),
           ),
@@ -210,7 +203,7 @@ class MobileNavbar extends StatelessWidget {
                           ),
                           const SizedBox(width: 12),
                           Text(
-                            'Salir a CBLuna',
+                            'Salir de la demo',
                             style: GoogleFonts.poppins(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
