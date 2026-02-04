@@ -2,12 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:control_eventos_demo/helpers/globals.dart';
-import 'package:control_eventos_demo/main.dart';
 
 const kThemeModeKey = '__theme_mode__';
-
-void setDarkModeSetting(BuildContext context, ThemeMode themeMode) =>
-    MyApp.of(context).setThemeMode(themeMode);
 
 abstract class AppTheme {
   static ThemeMode get themeMode {

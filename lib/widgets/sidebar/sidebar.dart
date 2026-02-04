@@ -60,7 +60,10 @@ class _SidebarState extends State<Sidebar> {
           // Header con logo y evento
           Container(
             height: 80,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: EdgeInsets.symmetric(
+              horizontal: _isCollapsed ? 14 : 16,
+              vertical: 12,
+            ),
             decoration: BoxDecoration(
               color: theme.primaryColor.withOpacity(0.05),
               border: Border(
@@ -71,6 +74,9 @@ class _SidebarState extends State<Sidebar> {
               ),
             ),
             child: Row(
+              mainAxisAlignment: _isCollapsed
+                  ? MainAxisAlignment.center
+                  : MainAxisAlignment.start,
               children: [
                 Container(
                   width: 48,
@@ -110,15 +116,43 @@ class _SidebarState extends State<Sidebar> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 2),
-                        Text(
-                          'Control de Eventos',
-                          style: GoogleFonts.poppins(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w500,
-                            color: theme.secondaryText,
-                            height: 1,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+                        Row(
+                          children: [
+                            Text(
+                              'Control de Eventos',
+                              style: GoogleFonts.poppins(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w500,
+                                color: theme.secondaryText,
+                                height: 1,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: theme.warning.withOpacity(0.15),
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(
+                                  color: theme.warning.withOpacity(0.4),
+                                  width: 1,
+                                ),
+                              ),
+                              child: Text(
+                                'DEMO',
+                                style: GoogleFonts.poppins(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                  color: theme.warning,
+                                  height: 1,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -185,55 +219,6 @@ class _SidebarState extends State<Sidebar> {
             ),
             child: Column(
               children: [
-                // Theme toggle
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () => themeProvider.toggleTheme(),
-                      borderRadius: BorderRadius.circular(12),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: theme.tertiaryBackground,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: _isCollapsed
-                              ? MainAxisAlignment.center
-                              : MainAxisAlignment.start,
-                          children: [
-                            Icon(
-                              themeProvider.isDarkMode
-                                  ? Icons.light_mode_rounded
-                                  : Icons.dark_mode_rounded,
-                              color: theme.secondaryText,
-                              size: 22,
-                            ),
-                            if (!_isCollapsed) ...[
-                              const SizedBox(width: 12),
-                              Text(
-                                themeProvider.isDarkMode
-                                    ? 'Modo Claro'
-                                    : 'Modo Oscuro',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: theme.primaryText,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
                 // Exit button to CBLuna
                 Padding(
                   padding: const EdgeInsets.all(12),
@@ -243,8 +228,8 @@ class _SidebarState extends State<Sidebar> {
                       onTap: _launchCBLunaUrl,
                       borderRadius: BorderRadius.circular(12),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: _isCollapsed ? 8 : 16,
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(

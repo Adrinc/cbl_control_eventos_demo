@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../providers/navigation_provider.dart';
 import '../../theme/theme.dart';
@@ -57,10 +58,14 @@ class _SidebarItemState extends State<SidebarItem> {
           child: InkWell(
             onTap: () {
               navigationProvider.setCurrentRoute(widget.route);
+              context.go(widget.route);
             },
             borderRadius: BorderRadius.circular(12),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: EdgeInsets.symmetric(
+                horizontal: widget.isCollapsed ? 8 : 16,
+                vertical: 12,
+              ),
               child: Row(
                 children: [
                   Icon(

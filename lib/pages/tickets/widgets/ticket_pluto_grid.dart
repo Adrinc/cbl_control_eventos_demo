@@ -22,6 +22,7 @@ class _TicketPlutoGridState extends State<TicketPlutoGrid> {
   @override
   Widget build(BuildContext context) {
     final theme = AppTheme.of(context);
+    final themeMode = Theme.of(context).brightness;
     final ticketProvider = context.watch<TicketProvider>();
     final tickets = ticketProvider.tickets;
 
@@ -47,11 +48,35 @@ class _TicketPlutoGridState extends State<TicketPlutoGrid> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: PlutoGrid(
+          key: ValueKey('tickets_grid_$themeMode'),
           columns: columns,
-          rows: rows,
+          rows: [],
           onLoaded: (PlutoGridOnLoadedEvent event) {
             stateManager = event.stateManager;
             stateManager.setShowColumnFilter(true);
+          },
+          createFooter: (stateManager) {
+            return PlutoLazyPagination(
+              stateManager: stateManager,
+              pageSizeToMove: 15,
+              initialPage: 1,
+              initialFetch: true,
+              fetchWithSorting: true,
+              fetchWithFiltering: true,
+              fetch: (PlutoLazyPaginationRequest request) async {
+                final allRows = _buildRows(tickets, theme);
+                final pageSize = 15;
+                final startIndex = (request.page - 1) * pageSize;
+                final endIndex = startIndex + pageSize > allRows.length
+                    ? allRows.length
+                    : startIndex + pageSize;
+                final pageRows = allRows.sublist(startIndex, endIndex);
+                return PlutoLazyPaginationResponse(
+                  totalPage: (allRows.length / pageSize).ceil(),
+                  rows: pageRows,
+                );
+              },
+            );
           },
           configuration: PlutoGridConfiguration(
             style: PlutoGridStyleConfig(
@@ -202,7 +227,9 @@ class _TicketPlutoGridState extends State<TicketPlutoGrid> {
         type: PlutoColumnType.number(),
         width: 120,
         renderer: (rendererContext) {
-          final price = rendererContext.cell.value as double;
+          final price = rendererContext.cell.value is int
+              ? (rendererContext.cell.value as int).toDouble()
+              : rendererContext.cell.value as double;
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             alignment: Alignment.centerRight,

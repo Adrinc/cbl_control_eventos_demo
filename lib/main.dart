@@ -46,16 +46,13 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   Locale _locale = const Locale('es');
-  ThemeMode _themeMode = AppTheme.themeMode;
 
   void setLocale(Locale value) => setState(() => _locale = value);
-  void setThemeMode(ThemeMode mode) => setState(() {
-        _themeMode = mode;
-        AppTheme.saveThemeMode(mode);
-      });
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
+
     return MaterialApp.router(
       title: 'TechSummit 2026 - Control de Eventos',
       debugShowCheckedModeBanner: false,
@@ -75,7 +72,7 @@ class _MyAppState extends State<MyApp> {
         brightness: Brightness.dark,
         dividerColor: Colors.grey,
       ),
-      themeMode: _themeMode,
+      themeMode: themeProvider.themeMode,
       routerConfig: router,
       scrollBehavior: MyCustomScrollBehavior(),
     );

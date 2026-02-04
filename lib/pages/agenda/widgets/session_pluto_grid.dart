@@ -27,6 +27,7 @@ class _SessionPlutoGridState extends State<SessionPlutoGrid> {
   @override
   Widget build(BuildContext context) {
     final theme = AppTheme.of(context);
+    final themeMode = Theme.of(context).brightness;
     final sessionProvider = context.watch<SessionProvider>();
 
     // Filtrar sesiones por tipo si hay filtro activo
@@ -56,11 +57,37 @@ class _SessionPlutoGridState extends State<SessionPlutoGrid> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: PlutoGrid(
+          key: ValueKey('agenda_grid_$themeMode'),
           columns: columns,
-          rows: rows,
+          rows: [],
           onLoaded: (PlutoGridOnLoadedEvent event) {
             stateManager = event.stateManager;
             stateManager.setShowColumnFilter(true);
+          },
+          createFooter: (stateManager) {
+            return PlutoLazyPagination(
+              stateManager: stateManager,
+              pageSizeToMove: 15,
+              initialPage: 1,
+              initialFetch: true,
+              fetchWithSorting: true,
+              fetchWithFiltering: true,
+              fetch: (PlutoLazyPaginationRequest request) async {
+                final sessionProvider = context.read<SessionProvider>();
+                final sessions = sessionProvider.sessions;
+                final allRows = _buildRows(sessions, theme);
+                final pageSize = 15;
+                final startIndex = (request.page - 1) * pageSize;
+                final endIndex = startIndex + pageSize > allRows.length
+                    ? allRows.length
+                    : startIndex + pageSize;
+                final pageRows = allRows.sublist(startIndex, endIndex);
+                return PlutoLazyPaginationResponse(
+                  totalPage: (allRows.length / pageSize).ceil(),
+                  rows: pageRows,
+                );
+              },
+            );
           },
           configuration: PlutoGridConfiguration(
             style: PlutoGridStyleConfig(
