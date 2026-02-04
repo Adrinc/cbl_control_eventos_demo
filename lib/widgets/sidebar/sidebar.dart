@@ -86,7 +86,6 @@ class _SidebarState extends State<Sidebar> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: theme.primaryColor,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
@@ -96,10 +95,14 @@ class _SidebarState extends State<Sidebar> {
                       ),
                     ],
                   ),
-                  child: Icon(
-                    Icons.event_rounded,
-                    color: Colors.white,
-                    size: 28,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      'assets/images/favicon.png',
+                      width: 48,
+                      height: 48,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 if (!_isCollapsed) ...[
