@@ -67,10 +67,14 @@ class MobileNavbar extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: Icon(
-                      Icons.event_rounded,
-                      color: theme.primaryColor,
-                      size: 32,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.asset(
+                        'assets/images/favicon.png',
+                        width: 56,
+                        height: 56,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
